@@ -14,7 +14,7 @@ jobs:
         run: unzip -q gownoware_patched.zip
 
       - name: Build
-        run: make -C gownoware_patched LDFLAGS="-framework UIKit -framework Foundation -framework QuartzCore -framework AVFoundation -framework CoreFoundation -framework IOKit -framework CoreGraphics"
+        run: make -C gownoware_patched LDFLAGS="-framework UIKit -framework Foundation -framework QuartzCore -framework AVFoundation -framework CoreFoundation -framework IOKit -framework CoreGraphics -framework CoreMedia -Wl,-undefined,dynamic_lookup"
 
       - name: Upload tipa
         uses: actions/upload-artifact@v4
