@@ -1,0 +1,22 @@
+name: axesp-build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  tipa:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack esp_overlay
+        run: unzip -q esp_overlay.zip
+      - name: Unit tests (pure C core)
+        run: make -C esp_overlay test
+      - name: Build AXESP.tipa
+        run: sh esp_overlay/build-ios.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AXESP.tipa
+          path: esp_overlay/build/AXESP.tipa
+          if-no-files-found: error
